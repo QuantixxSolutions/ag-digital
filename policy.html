@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies - AG Digital IT Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #9ca3af;
+            --white: #ffffff;
+            --black: #111827;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+
+        /* Page Header */
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            text-align: center;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray);
+        }
+
+        /* Policies Page */
+        .policies-page {
+            padding: 80px 0;
+        }
+
+        .policies-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .policies-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .policies-sidebar h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .policy-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .policy-link {
+            padding: 12px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-link:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        .policy-link.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .policy-link i {
+            font-size: 1.2rem;
+        }
+
+        .policies-content {
+            flex: 3;
+        }
+
+        .policy-section {
+            margin-bottom: 60px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .policy-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-section h2 i {
+            font-size: 1.8rem;
+        }
+
+        .policy-section h3 {
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            color: var(--dark);
+        }
+
+        .policy-section p {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .policy-section ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .policy-section li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .policy-section li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .policy-subsection {
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .last-updated {
+            font-style: italic;
+            color: var(--gray);
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .policies-container {
+                flex-direction: column;
+            }
+            
+            .policies-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .policy-section {
+                padding: 20px;
+            }
+            
+            .policy-section h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">AG <span>Digital</span></a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#">Our Services <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="services/web-dev.html">Web Development</a></li>
+                            <li><a href="services/app-dev.html">App Development</a></li>
+                            <li><a href="services/cloud.html">Cloud Solutions</a></li>
+                            <li><a href="services/digital-marketing.html">Digital Marketing</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="section-title">Our Policies</h1>
+            <p class="section-subtitle">Learn about our policies regarding privacy, terms of service, and refunds.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="policies.html">Policies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies Page -->
+    <section class="policies-page">
+        <div class="container">
+            <div class="policies-container">
+                <div class="policies-sidebar">
+                    <h3>Policy Navigation</h3>
+                    <div class="policy-links">
+                        <a href="#privacy-policy" class="policy-link active">
+                            <i class="fas fa-user-shield"></i>
+                            Privacy Policy
+                        </a>
+                        <a href="#terms-conditions" class="policy-link">
+                            <i class="fas fa-file-contract"></i>
+                            Terms & Conditions
+                        </a>
+                        <a href="#refund-policy" class="policy-link">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Refund Policy
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policies-content">
+                    <!-- Privacy Policy Section -->
+                    <div id="privacy-policy" class="policy-section">
+                        <h2><i class="fas fa-user-shield"></i> Privacy Policy</h2>
+                        <p class="last-updated">Last Updated: June 15, 2023</p>
+                        
+                        <p>At AG Digital, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our services.</p>
+                        
+                        <h3>Information We Collect</h3>
+                        <p>We may collect the following types of information:</p>
+                        <ul>
+                            <li>Personal identification information (Name, email address, phone number, etc.)</li>
+                            <li>Business information (Company name, job title, etc.)</li>
+                            <li>Technical data (IP address, browser type, device information, etc.)</li>
+                            <li>Usage data (Pages visited, time spent on site, etc.)</li>
+                            <li>Cookies and similar tracking technologies</li>
+                        </ul>
+                        
+                        <h3>How We Use Your Information</h3>
+                        <p>We use the information we collect for various purposes:</p>
+                        <ul>
+                            <li>To provide and maintain our services</li>
+                            <li>To notify you about changes to our services</li>
+                            <li>To provide customer support</li>
+                            <li>To gather analysis or valuable information to improve our services</li>
+                            <li>To monitor the usage of our services</li>
+                            <li>To detect, prevent and address technical issues</li>
+                            <li>To provide you with news, special offers and general information about other goods, services and events which we offer</li>
+                        </ul>
+                        
+                        <h3>Data Security</h3>
+                        <p>We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
+                        
+                        <div class="policy-subsection">
+                            <h3>Data Retention</h3>
+                            <p>We will retain your personal information only for as long as is necessary for the purposes set out in this Privacy Policy.</p>
+                        </div>
+                        
+                        <div class="policy-subsection">
+                            <h3>Your Data Protection Rights</h3>
+                            <p>Depending on your location, you may have the following rights regarding your personal data:</p>
+                            <ul>
+                                <li>The right to access, update or delete your information</li>
+                                <li>The right of rectification</li>
+                                <li>The right to object</li>
+                                <li>The right of restriction</li>
+                                <li>The right to data portability</li>
+                                <li>The right to withdraw consent</li>
+                            </ul>
+                        </div>
+                        
+                        <h3>Changes to This Privacy Policy</h3>
+                        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                    </div>
+                    
+                    <!-- Terms & Conditions Section -->
+                    <div id="terms-conditions" class="policy-section">
+                        <h2><i class="fas fa-file-contract"></i> Terms & Conditions</h2>
+                        <p class="last-updated">Last Updated: June 15, 2023</p>
+                        
+                        <p>Welcome to AG Digital! These terms and conditions outline the rules and regulations for the use of AG Digital's Website and Services.</p>
+                        
+                        <h3>Intellectual Property Rights</h3>
+                        <p>Other than the content you own, under these Terms, AG Digital and/or its licensors own all the intellectual property rights and materials contained in this Website.</p>
+                        
+                        <h3>Restrictions</h3>
+                        <p>You are specifically restricted from all of the following:</p>
+                        <ul>
+                            <li>Publishing any Website material in any other media</li>
+                            <li>Selling, sublicensing and/or otherwise commercializing any Website material</li>
+                            <li>Publicly performing and/or showing any Website material</li>
+                            <li>Using this Website in any way that is or may be damaging to this Website</li>
+                            <li>Using this Website in any way that impacts user access to this Website</li>
+                            <li>Using this Website contrary to applicable laws and regulations</li>
+                        </ul>
+                        
+                        <h3>Your Content</h3>
+                        <p>In these Terms and Conditions, "Your Content" shall mean any audio, video, text, images or other material you choose to display on this Website.</p>
+                        
+                        <div class="policy-subsection">
+                            <h3>No warranties</h3>
+                            <p>This Website is provided "as is," with all faults, and AG Digital express no representations or warranties, of any kind related to this Website or the materials contained on this Website.</p>
+                        </div>
+                        
+                        <div class="policy-subsection">
+                            <h3>Limitation of liability</h3>
+                            <p>In no event shall AG Digital, nor any of its officers, directors and employees, be held liable for anything arising out of or in any way connected with your use of this Website.</p>
+                        </div>
+                        
+                        <h3>Indemnification</h3>
+                        <p>You hereby indemnify to the fullest extent AG Digital from and against any and/or all liabilities, costs, demands, causes of action, damages and expenses arising in any way related to your breach of any of the provisions of these Terms.</p>
+                        
+                        <h3>Severability</h3>
+                        <p>If any provision of these Terms is found to be invalid under any applicable law, such provisions shall be deleted without affecting the remaining provisions herein.</p>
+                        
+                        <h3>Variation of Terms</h3>
+                        <p>AG Digital is permitted to revise these Terms at any time as it sees fit, and by using this Website you are expected to review these Terms on a regular basis.</p>
+                    </div>
+                    
+                    <!-- Refund Policy Section -->
+                    <div id="refund-policy" class="policy-section">
+                        <h2><i class="fas fa-money-bill-wave"></i> Refund Policy</h2>
+                        <p class="last-updated">Last Updated: June 15, 2023</p>
+                        
+                        <p>At AG Digital, we strive to provide the highest quality services to our clients. This Refund Policy outlines the circumstances under which we may provide refunds.</p>
+                        
+                        <h3>General Refund Policy</h3>
+                        <p>Due to the nature of digital services and custom work, we generally do not offer refunds once work has begun or been completed. However, we will review each case individually and consider refunds under specific circumstances.</p>
+                        
+                        <h3>Eligibility for Refunds</h3>
+                        <p>Refund requests may be considered in the following circumstances:</p>
+                        <ul>
+                            <li>Service not rendered: If we fail to deliver the agreed-upon services</li>
+                            <li>Significant deviation: If the delivered work significantly deviates from the agreed-upon specifications</li>
+                            <li>Duplicate payment: If you've been charged twice for the same service</li>
+                            <li>Cancellation during cooling-off period: If you cancel within the specified cooling-off period</li>
+                        </ul>
+                        
+                        <h3>Non-refundable Services</h3>
+                        <p>The following services are typically non-refundable:</p>
+                        <ul>
+                            <li>Custom development work that has already been completed</li>
+                            <li>Digital products that have been delivered</li>
+                            <li>Services that have already been rendered</li>
+                            <li>Set-up fees or one-time charges</li>
+                        </ul>
+                        
+                        <div class="policy-subsection">
+                            <h3>Refund Process</h3>
+                            <p>To request a refund, please contact us at billing@AG Digital.com with your order details and reason for the refund request. We will review your request and respond within 5-7 business days.</p>
+                        </div>
+                        
+                        <div class="policy-subsection">
+                            <h3>Processing Time</h3>
+                            <p>If your refund is approved, it will be processed within 10 business days, and a credit will automatically be applied to your original method of payment.</p>
+                        </div>
+                        
+                        <h3>Changes to This Refund Policy</h3>
+                        <p>We may update our Refund Policy from time to time. We will notify you of any changes by posting the new Refund Policy on this page and updating the "Last Updated" date.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>AG Digital</h3>
+                    <p>Innovative IT solutions to power your digital transformation journey.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services/web-dev.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services/web-dev.html">Web Development</a></li>
+                        <li><a href="services/app-dev.html">App Development</a></li>
+                        <li><a href="services/cloud.html">Cloud Solutions</a></li>
+                        <li><a href="services/digital-marketing.html">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Office No-507, Elight Magnum, Sola Rd, opposite UTSAV ELEGANCE, Bhuyangdev Society, C.P. Nagar-1, Ahmedabad, Gujarat 380061</li>
+                        <li><i class="fas fa-phone"></i> +91 8200267540</li>
+                        <li><i class="fas fa-envelope"></i> agdigital.online</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AG Digital. <a href="policy.html">All Rights Reserved.</a></p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navItems = document.querySelectorAll('.nav-links li a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Header scroll effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Policy navigation
+            const policyLinks = document.querySelectorAll('.policy-link');
+            const policySections = document.querySelectorAll('.policy-section');
+            
+            policyLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    policyLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Get target section
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    // Scroll to target section
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Update active link on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                policySections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                policyLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

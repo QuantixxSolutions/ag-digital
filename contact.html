@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AG Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">AG <span>Digital</span></a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#">Our Services <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="services/web-dev.html">Web Development</a></li>
+                            <li><a href="services/app-dev.html">App Development</a></li>
+                            <li><a href="services/cloud.html">Cloud Solutions</a></li>
+                            <li><a href="services/digital-marketing.html">Digital Marketing</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you and discuss how we can help with your project</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-form animate-from-left">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <div id="formSuccess" class="form-success" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Thank you! Your message has been sent successfully.</p>
+                </div>
+            </div>
+            <div class="contact-info animate-from-right">
+                <h2>Contact Information</h2>
+                <div class="info-item">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Address</h3>
+                        <p>Office No-507, Elight Magnum, Sola Rd, opposite UTSAV ELEGANCE, Bhuyangdev Society, C.P. Nagar-1, Ahmedabad, Gujarat 380061 94025, USA</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Phone</h3>
+                        <p>+91 8200267540</p>
+                        <p>+1 (555) 987-6543 (Sales)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Email</h3>
+                        <p>agdigital.online</p>
+                        <p>support@agdigital.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Working Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>Saturday: 10:00 AM - 3:00 PM</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Our Location</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2901.4657481786676!2d72.53562927407604!3d23.058728414980248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e871fedf89b53%3A0x5354416ccf7301fd!2z8J2XlPCdl5og8J2Xl_Cdl7bwnZe08J2XtvCdmIHwnZeu8J2XuSDwnZeg8J2XrvCdl7_wnZe48J2XsvCdmIHwnZe28J2Xu_Cdl7Q!5e1!3m2!1sen!2sin!4v1755686148398!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item animate-card">
+                    <div class="faq-question">
+                        <h3>What industries do you specialize in?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We have experience working with clients across various industries including e-commerce, healthcare, finance, education, and more. Our solutions are tailored to meet the specific needs of each industry.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-card">
+                    <div class="faq-question">
+                        <h3>How long does a typical web development project take?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The timeline depends on the project scope and complexity. A simple website might take 4-6 weeks, while a complex web application could take several months. We'll provide a detailed timeline after discussing your requirements.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-card">
+                    <div class="faq-question">
+                        <h3>Do you provide ongoing support after project completion?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer various maintenance and support packages to ensure your digital solutions continue to perform optimally. Our support includes updates, security patches, and technical assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-card">
+                    <div class="faq-question">
+                        <h3>What is your pricing structure?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer both project-based pricing and retainer models depending on client needs. After understanding your requirements, we'll provide a transparent quote with no hidden costs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="animate-from-top">Have More Questions?</h2>
+            <p class="animate-from-bottom">Our team is ready to answer any questions you may have about our services.</p>
+            <a href="tel:+15551234567" class="btn btn-primary animate-fade-in">Call Us Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>AG Digital</h3>
+                    <p>Innovative IT solutions to power your digital transformation journey.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services/web-dev.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services/web-dev.html">Web Development</a></li>
+                        <li><a href="services/app-dev.html">App Development</a></li>
+                        <li><a href="services/cloud.html">Cloud Solutions</a></li>
+                        <li><a href="services/digital-marketing.html">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Office No-507, Elight Magnum, Sola Rd, opposite UTSAV ELEGANCE, Bhuyangdev Society, C.P. Nagar-1, Ahmedabad, Gujarat 380061</li>
+                        <li><i class="fas fa-phone"></i> +91 8200267540</li>
+                        <li><i class="fas fa-envelope"></i> agdigital.online</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AG Digital. <a href="policy.html">All Rights Reserved.</a></p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
